@@ -67,9 +67,9 @@ html,body{min-height:100%}
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-.top nav{flex-wrap:wrap;padding-block:10px;row-gap:8px}
-.menu{display:flex;gap:4px;flex-wrap:wrap}
-.menu a{padding:7px 14px;border-radius:999px;color:var(--mute);font-weight:600;text-decoration:none}
+.top nav{flex-direction:column;align-items:stretch;padding-block:10px 8px;gap:6px}.top .logo{justify-content:center}
+.menu{display:flex;justify-content:space-between;gap:4px;padding-inline:8px}
+.menu a{padding:7px 12px;border-radius:999px;color:var(--mute);font-weight:600;text-decoration:none}
 .menu a[aria-current="page"]{background:var(--accent);color:var(--on)}
 .news{overflow:hidden;white-space:nowrap;background:#101a3d;color:#fff;font-size:.9rem;padding-block:6px}
 .news div{display:inline-block;animation:run 28s linear infinite}
@@ -168,7 +168,7 @@ const A=[
 ["Sukaku","S","#ff9db0","Catatan tugas harian dan bulanan beserta pengingat. Bisa dipakai tanpa internet.","https://uronly1one.github.io/sukaku/","Buka Sukaku"],
 ["Amtsilati","A","#9cc7ff","Belajar kitab kuning metode Amtsilati: Rumus Qoidah, Jilid 1 dan 2, serta Tatimmah.","https://uronly1one.github.io/amtsilati/","Buka Amtsilati"]];
 const $=i=>document.getElementById(i);
-function show(n){const a=A[n];$("info").innerHTML=`<h3>${a[0]}</h3><p>${a[3]}</p><a href="${a[4]}" target="_blank" rel="noopener">${a[5]}</a>`;[...$("apps").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===n))}
+function show(n){const a=A[n],i=n;$("info").innerHTML=`<h3>${a[0]}</h3><p>${a[3]}</p>${i===0?`<a href="${a[4]}" target="_blank" rel="noopener">${a[5]}</a>`:`<a style="cursor:default">${a[5]}</a>`}`;[...$("apps").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===n))}
 A.forEach((a,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=`<span style="--c:${a[2]}">${a[1]}</span>${a[0]}`;b.onclick=()=>show(i);$("apps").append(b)});
 show(0);
 const V=[...document.querySelectorAll(".view")];
